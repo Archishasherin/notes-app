@@ -1,0 +1,148 @@
+.note-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.note-card.pinned {
+  border-color: #fbbf24;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+}
+
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.note-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+  line-height: 1.4;
+  cursor: pointer;
+  flex: 1;
+}
+
+.note-title:hover {
+  color: #667eea;
+}
+
+.pin-indicator {
+  color: #f59e0b;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.note-content {
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.note-content p {
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.tag {
+  background: #e5e7eb;
+  color: #374151;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.note-date {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.note-actions {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.note-actions.visible {
+  opacity: 1;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #6b7280;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.action-btn.pin.active {
+  color: #f59e0b;
+  background: #fef3c7;
+}
+
+.action-btn.restore:hover {
+  color: #059669;
+  background: #d1fae5;
+}
+
+.action-btn.delete:hover,
+.action-btn.trash:hover {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.action-btn.archive:hover {
+  color: #7c3aed;
+  background: #ede9fe;
+}
+
+@media (max-width: 768px) {
+  .note-actions {
+    opacity: 1;
+  }
+  
+  .note-card {
+    padding: 16px;
+  }
+}
